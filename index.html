@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmos - Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="navbar">
+            <a href="#" class="logo">
+                <span class="logo-icon">☁</span>
+                atmos<span>.</span>
+            </a>
+            <div class="live-status">
+                <span class="live-dot"></span>
+                LIVE WEATHER
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <p class="eyebrow">WEATHER DASHBOARD</p>
+                <h1>Discover your <span>weather.</span></h1>
+                <p class="welcome-text">
+                    Real-time weather updates, wherever life takes you.
+                </p>
+            </section>
+
+            <form class="search-bar" id="searchForm">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                >
+                <button type="submit" id="searchBtn">Search <span>→</span></button>
+            </form>
+
+            <div id="loading" class="status-message">
+                <div class="spinner"></div>
+                <span>Getting weather information...</span>
+            </div>
+
+            <div id="error" class="error-message"></div>
+
+            <section id="weatherInfo" class="weather-content">
+
+                <div class="main-card">
+                    <div class="main-card-top">
+                        <div>
+                            <p class="card-label">CURRENT LOCATION</p>
+                            <h2 id="cityName">Chennai, India</h2>
+                            <p id="localTime" class="local-time">Local weather</p>
+                        </div>
+                        <span class="location-icon">⌖</span>
+                    </div>
+
+                    <div class="temperature-area">
+                        <div>
+                            <div class="temperature">
+                                <span id="temperature">--</span><sup>°C</sup>
+                            </div>
+                            <p id="description" class="description">Loading...</p>
+                        </div>
+                        <div id="weatherIcon" class="big-weather-icon">☀️</div>
+                    </div>
+
+                    <div class="feels-row">
+                        <span>Feels like</span>
+                        <strong id="feelsLike">--°C</strong>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WEATHER DETAILS</p>
+                        <h2>Today's highlights</h2>
+                    </div>
+                    <span class="today-tag">CURRENT CONDITIONS</span>
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">💧</span>
+                            <span class="detail-title">HUMIDITY</span>
+                        </div>
+                        <h3 id="humidity">--<small>%</small></h3>
+                        <p>Relative humidity</p>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">💨</span>
+                            <span class="detail-title">WIND SPEED</span>
+                        </div>
+                        <h3 id="wind">--<small> km/h</small></h3>
+                        <p>Current wind speed</p>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">🌧️</span>
+                            <span class="detail-title">PRECIPITATION</span>
+                        </div>
+                        <h3 id="rain">--<small> mm</small></h3>
+                        <p>Current precipitation</p>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">☀️</span>
+                            <span class="detail-title">DAY / NIGHT</span>
+                        </div>
+                        <h3 id="dayNight">--</h3>
+                        <p>Current sunlight</p>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">🌅</span>
+                            <span class="detail-title">SUNRISE</span>
+                        </div>
+                        <h3 id="sunrise">--</h3>
+                        <p>Today's sunrise</p>
+                    </div>
+
+                    <div class="detail-card">
+                        <div class="detail-top">
+                            <span class="detail-icon">🌇</span>
+                            <span class="detail-title">SUNSET</span>
+                        </div>
+                        <h3 id="sunset">--</h3>
+                        <p>Today's sunset</p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="logo">atmos<span>.</span></div>
+            <p>Designed & Developed by Varun</p>
+            <p class="footer-note">Powered by Open-Meteo API</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
